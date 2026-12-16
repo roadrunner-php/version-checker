@@ -9,6 +9,7 @@
         "semver",
         "compatibility"
     ],
+    "homepage": "https://roadrunner.dev/",
     "license": "MIT",
     "authors": [
         {
@@ -24,11 +25,10 @@
             "homepage": "https://github.com/roadrunner-server/roadrunner/graphs/contributors"
         }
     ],
-    "homepage": "https://roadrunner.dev/",
     "support": {
         "issues": "https://github.com/roadrunner-server/roadrunner/issues",
         "source": "https://github.com/roadrunner-php/version-checker",
-        "chat": "https://discord.gg/V6EK4he"
+        "chat": "https://discord.gg/spiralphp"
     },
     "funding": [
         {
@@ -47,6 +47,7 @@
         "llm/skills": "^1.14",
         "mockery/mockery": "^1.6",
         "roxblnfk/unpoly": "^1.8",
+        "testo/bridge-infection": "^0.1.9",
         "testo/bridge-mockery": "^0.1.2",
         "testo/testo": "^0.10.55"
     },
@@ -69,6 +70,18 @@
         "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
         "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
+        "infect": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --threads=max --min-msi=85 --min-covered-msi=85"
+        ],
+        "infect:ci": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85"
+        ],
+        "infect:ci-diff": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85 --git-diff-lines --ignore-msi-with-no-mutations"
+        ],
         "test": "vendor/bin/testo"
     },
     "config": {

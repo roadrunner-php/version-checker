@@ -14,6 +14,7 @@
 
 [![Psalm Level](https://shepherd.dev/github/roadrunner-php/version-checker/level.svg)](https://shepherd.dev/github/roadrunner-php/version-checker)
 [![Type Coverage](https://shepherd.dev/github/roadrunner-php/version-checker/coverage.svg)](https://shepherd.dev/github/roadrunner-php/version-checker)
+[![Codecov](https://codecov.io/gh/roadrunner-php/version-checker/branch/1.x/graph/badge.svg)](https://app.codecov.io/gh/roadrunner-php/version-checker/tree/1.x)
 [![Mutation testing badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Froadrunner-php%2Fversion-checker%2F1.x)](https://dashboard.stryker-mutator.io/reports/github.com/roadrunner-php/version-checker/1.x)
 
 </div>
@@ -41,8 +42,8 @@ Use the `RoadRunner\VersionChecker\VersionChecker` methods to check the compatib
 version. The VersionChecker class has three public methods:
 
 - **greaterThan** - Checks if the installed version of RoadRunner is **greater than or equal** to the specified version.
-  If no version is specified, the minimum required version will be determined based on the minimum required version of
-  the `spiral/roadrunner` package.
+  If no version is specified, it is taken from the installed Composer packages: the highest of the minimum versions that
+  they require of `roadrunner/roadrunner` or `spiral/roadrunner`.
 - **lessThan** - Checks if the installed version of RoadRunner is **less than or equal** to the specified version.
 - **equal** - Checks if the installed version of RoadRunner is **equal** to the specified version.
 
@@ -119,6 +120,12 @@ $checker = new VersionChecker(new Installed(executablePath: 'some/path'));
 
 ```bash
 composer test
+```
+
+Psalm and the code style fixer are installed separately, once:
+
+```bash
+composer bin all install
 ```
 
 ```bash
