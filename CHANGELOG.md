@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.2](https://github.com/roadrunner-php/version-checker/compare/v1.4.1...v1.4.2) (2026-12-16)
+
+
+### Documentation
+
+* add the Codecov badge and describe the default required version ([#39](https://github.com/roadrunner-php/version-checker/issues/39)) ([db7af96](https://github.com/roadrunner-php/version-checker/commit/db7af9601a211086124267a5bd5231eb88018d0c))
+
+
+### Code Refactoring
+
+* move Psalm to vendor-bin and upgrade to Psalm 7 ([#35](https://github.com/roadrunner-php/version-checker/issues/35)) ([e1850ba](https://github.com/roadrunner-php/version-checker/commit/e1850bad48c0d2acf47cdde26d26e033dee1d1b0))
+
 ## [1.4.1](https://github.com/roadrunner-php/version-checker/compare/v1.4.0...v1.4.1) (2026-10-19)
 
 
