@@ -9,6 +9,7 @@
         "semver",
         "compatibility"
     ],
+    "homepage": "https://roadrunner.dev/",
     "license": "MIT",
     "authors": [
         {
@@ -24,11 +25,10 @@
             "homepage": "https://github.com/roadrunner-server/roadrunner/graphs/contributors"
         }
     ],
-    "homepage": "https://roadrunner.dev/",
     "support": {
         "issues": "https://github.com/roadrunner-server/roadrunner/issues",
         "source": "https://github.com/roadrunner-php/version-checker",
-        "chat": "https://discord.gg/V6EK4he"
+        "chat": "https://discord.gg/spiralphp"
     },
     "funding": [
         {
